@@ -1,0 +1,116 @@
+.about-entry {
+  margin-top: 1.5rem;
+  background: var(--forest);
+  color: var(--ivory);
+}
+
+.about-photo {
+  overflow: hidden;
+  background: #242820;
+}
+
+.about-photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 46%;
+}
+
+.about-banner {
+  position: relative;
+  display: grid;
+  align-items: end;
+  isolation: isolate;
+  min-height: clamp(22rem, 64svh, 42rem);
+  padding: clamp(1.4rem, 5.5vw, 7rem);
+}
+
+.about-banner .about-photo {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+}
+
+.about-banner::after {
+  content: "";
+  position: absolute;
+  inset: 25% 0 0;
+  z-index: -1;
+  background: linear-gradient(transparent, #0b100bf0);
+}
+
+.about-banner h1 {
+  max-width: none;
+  color: #fffaf0;
+}
+
+.about-credit {
+  background: var(--ivory);
+  color: var(--forest);
+  font-size: .82rem;
+  line-height: 1.45;
+  padding: .75rem clamp(1.4rem, 5.5vw, 7rem);
+}
+
+.about-purpose {
+  margin-top: clamp(2rem, 5vw, 4rem);
+}
+
+.about-photo-travel {
+  position: fixed;
+  z-index: 1;
+  pointer-events: none;
+  width: 100%;
+  height: clamp(22rem, 64svh, 42rem);
+  left: 0;
+  top: var(--header);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition { navigation: auto; }
+
+  .about-photo[data-transition-active] { view-transition-name: about-photo; }
+
+  ::view-transition-group(about-photo) {
+    animation-duration: .55s;
+    animation-timing-function: cubic-bezier(.22, .72, .28, 1);
+    z-index: 1;
+  }
+
+  ::view-transition-old(about-photo),
+  ::view-transition-new(about-photo) {
+    height: 100%;
+    object-fit: cover;
+    object-position: center 46%;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  ::view-transition-old(about-photo) {
+    animation: none;
+    opacity: 0;
+  }
+
+  ::view-transition-new(about-photo) {
+    animation: none;
+    mix-blend-mode: normal;
+  }
+
+  .about-banner:has([data-transition-active]) h1 {
+    view-transition-name: about-heading;
+  }
+
+  ::view-transition-group(about-heading) {
+    z-index: 2;
+  }
+
+  ::view-transition-new(about-heading) {
+    animation: about-heading-in .24s ease-out .32s both;
+  }
+
+  @keyframes about-heading-in {
+    from { opacity: 0; transform: translateY(.5rem); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+}
